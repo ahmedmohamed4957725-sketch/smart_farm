@@ -141,7 +141,7 @@ model DeviceFields {
 model Sensors {
   id            Int            @id @default(autoincrement())
   deviceId      Int            @map("device_id")
-  fieldId       Int            @map("field_id")
+  fieldId       Int?            @map("field_id")
   sensorType    VarChar(100)   @map("sensor_type")
   hardwareModel VarChar(100)?  @map("hardware_model")
   channelKey    VarChar(100)?  @map("channel_key")
