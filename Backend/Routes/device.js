@@ -7,11 +7,15 @@ import {
 
 import {
     getDeviceofFaild,
-    connectDevice
+    registerDevice,
+    connectDevice,
+    disconnectDevice
 } from "../Controller/deviceController.js";
 const router = express.Router();
 
-router.post("/field/:fieldId/getdevice", verifyToken, getDeviceofFaild);
+router.get("/field/:fieldId/getdevice", verifyToken, getDeviceofFaild);
+router.post("/device/registerdevice", verifyToken, registerDevice);
 router.post("/field/:fieldId/connectdevice", verifyToken, connectDevice);
+router.delete("/field/:fieldId/device/:deviceId/disconnectdevice", verifyToken, disconnectDevice);
 
 export default router;

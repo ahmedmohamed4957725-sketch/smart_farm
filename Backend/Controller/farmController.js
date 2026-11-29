@@ -87,7 +87,7 @@ export const createFarm = async (req, res) => {
 
 export const updateFarm = async (req, res) => {
 
-    const { id } = req.params;
+    const { farmId } = req.params;
     const { name, location, area } = req.body;
 
     if (!name ) {
@@ -99,7 +99,7 @@ export const updateFarm = async (req, res) => {
     try {
 
         const updatedFarm = await db.orm.public.Farm.where({
-            id: id,
+            id: farmId,
             userId: req.user.id
         }).update({
             name,
@@ -122,12 +122,12 @@ export const updateFarm = async (req, res) => {
 
 export const deleteFarm = async (req, res) => {
 
-    const { id } = req.params;
+    const { farmId } = req.params;
 
     try {
 
         const deletedFarm = await db.orm.public.Farm.where({
-            id: id,
+            id: farmId,
             userId: req.user.id
         }).delete();
 
