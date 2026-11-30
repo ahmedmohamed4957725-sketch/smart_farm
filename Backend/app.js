@@ -38,5 +38,5 @@ app.use("/",
 
  console.log("Starting server on port:", port);
 app.listen(port, "0.0.0.0", () => {
-    console.log(`app listening on port http://localhost:${port}`)
+    console.log(`app listening on port ${port}`)
 })

@@ -24,7 +24,7 @@ const options = {
     },
 
     apis: [
-        path.resolve(process.cwd(), "Routes/*.js")
+        path.resolve(process.cwd(), "Routes/*.js").replace(/\\/g, "/")
     ]
 };
 
