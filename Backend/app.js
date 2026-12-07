@@ -4,6 +4,7 @@ import express from "express";
 import bodyParser from "body-parser";
 import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./Config/swagger.js";
+import cors from "cors";
 
 import { globalErrorHandler } from "./Utils/globalErrorHandler.js";
 
@@ -23,6 +24,18 @@ const app = express();
 app.use(express.json());
 
 app.use(bodyParser.urlencoded({ extended: true }));
+
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "http://localhost:5000",
+        "http://localhost:8080",
+        "http://localhost:59208"
+    ],
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
