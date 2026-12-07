@@ -52,6 +52,10 @@
       "model": "Notifications",
       "namespace": "public"
     },
+    "password_reset_tokens": {
+      "model": "PasswordResetTokens",
+      "namespace": "public"
+    },
     "refresh_tokens": {
       "model": "RefreshTokens",
       "namespace": "public"
@@ -560,23 +564,6 @@
                   "model": "Field",
                   "namespace": "public"
                 }
-              },
-              "sensors": {
-                "cardinality": "1:N",
-                "on": {
-                  "localFields": [
-                    "deviceId",
-                    "fieldId"
-                  ],
-                  "targetFields": [
-                    "deviceId",
-                    "fieldId"
-                  ]
-                },
-                "to": {
-                  "model": "Sensors",
-                  "namespace": "public"
-                }
               }
             },
             "storage": {
@@ -708,6 +695,21 @@
                 },
                 "to": {
                   "model": "IrrigationDevices",
+                  "namespace": "public"
+                }
+              },
+              "sensors": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "deviceId"
+                  ]
+                },
+                "to": {
+                  "model": "Sensors",
                   "namespace": "public"
                 }
               }
@@ -1933,6 +1935,142 @@
               "table": "notifications"
             }
           },
+          "PasswordResetTokens": {
+            "fields": {
+              "attempts": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "codeHash": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              },
+              "expiresAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "resetTokenExpiresAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              },
+              "resetTokenHash": {
+                "nullable": true,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "verifiedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              }
+            },
+            "relations": {
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "attempts": {
+                  "column": "attempts"
+                },
+                "codeHash": {
+                  "column": "code_hash"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "expiresAt": {
+                  "column": "expires_at"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "resetTokenExpiresAt": {
+                  "column": "reset_token_expires_at"
+                },
+                "resetTokenHash": {
+                  "column": "reset_token_hash"
+                },
+                "userId": {
+                  "column": "user_id"
+                },
+                "verifiedAt": {
+                  "column": "verified_at"
+                }
+              },
+              "namespaceId": "public",
+              "table": "password_reset_tokens"
+            }
+          },
           "RefreshTokens": {
             "fields": {
               "createdAt": {
@@ -2157,7 +2295,7 @@
                 }
               },
               "fieldId": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
@@ -2227,21 +2365,35 @@
                   "namespace": "public"
                 }
               },
-              "deviceField": {
+              "device": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "deviceId",
-                    "fieldId"
+                    "deviceId"
                   ],
                   "targetFields": [
-                    "deviceId",
-                    "fieldId"
+                    "id"
                   ]
                 },
                 "to": {
-                  "model": "DeviceFields",
+                  "model": "Devices",
+                  "namespace": "public"
+                }
+              },
+              "field": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "fieldId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Field",
                   "namespace": "public"
                 }
               },
@@ -2440,6 +2592,22 @@
                 },
                 "to": {
                   "model": "Notifications",
+                  "namespace": "public"
+                }
+              },
+              "passwordResetToken": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "PasswordResetTokens",
                   "namespace": "public"
                 }
               },
@@ -4107,6 +4275,131 @@
               },
               "uniques": []
             },
+            "password_reset_tokens": {
+              "columns": {
+                "attempts": {
+                  "codecId": "pg/int4@1",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nativeType": "int4",
+                  "nullable": false
+                },
+                "code_hash": {
+                  "codecId": "sql/varchar@1",
+                  "nativeType": "character varying",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "created_at": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nativeType": "timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 6
+                  }
+                },
+                "expires_at": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "nativeType": "timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 6
+                  }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nativeType": "int4",
+                  "nullable": false
+                },
+                "reset_token_expires_at": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "nativeType": "timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 6
+                  }
+                },
+                "reset_token_hash": {
+                  "codecId": "sql/varchar@1",
+                  "nativeType": "character varying",
+                  "nullable": true,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "user_id": {
+                  "codecId": "pg/int4@1",
+                  "nativeType": "int4",
+                  "nullable": false
+                },
+                "verified_at": {
+                  "codecId": "pg/timestamptz-temporal@1",
+                  "nativeType": "timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 6
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "password_reset_tokens"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "expires_at"
+                  ],
+                  "name": "password_reset_tokens_expires_at_idx_35365ada",
+                  "prefix": "password_reset_tokens_expires_at_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "user_id"
+                  ]
+                },
+                {
+                  "columns": [
+                    "reset_token_hash"
+                  ]
+                }
+              ]
+            },
             "refresh_tokens": {
               "columns": {
                 "created_at": {
@@ -4332,7 +4625,7 @@
                 "field_id": {
                   "codecId": "pg/int4@1",
                   "nativeType": "int4",
-                  "nullable": false
+                  "nullable": true
                 },
                 "hardware_model": {
                   "codecId": "sql/varchar@1",
@@ -4385,7 +4678,23 @@
                   "onDelete": "cascade",
                   "source": {
                     "columns": [
-                      "device_id",
+                      "device_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "sensors"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "devices"
+                  }
+                },
+                {
+                  "onDelete": "setNull",
+                  "source": {
+                    "columns": [
                       "field_id"
                     ],
                     "namespaceId": "public",
@@ -4393,24 +4702,14 @@
                   },
                   "target": {
                     "columns": [
-                      "device_id",
-                      "field_id"
+                      "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "device_fields"
+                    "tableName": "field"
                   }
                 }
               ],
               "indexes": [
-                {
-                  "columns": [
-                    "device_id",
-                    "field_id"
-                  ],
-                  "name": "sensors_device_id_field_id_idx_fae078a8",
-                  "prefix": "sensors_device_id_field_id_idx",
-                  "unique": false
-                },
                 {
                   "columns": [
                     "device_id"
@@ -4640,7 +4939,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "fb1ae497ab8763c01371c772bcad3c33531051b923ddfbe2380935615aad2b18"
+    "storageHash": "850cf228582b6a420e131d002769646f09283d85f6f7723391eaf01bda8f66f3"
   },
   "capabilities": {
     "postgres": {

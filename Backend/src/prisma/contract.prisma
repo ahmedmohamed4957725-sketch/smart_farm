@@ -21,6 +21,7 @@ model Users {
   approvedRecommendations   IrrigationRecommendations[] @relation("ApprovedBy")
   notifications             Notifications[]
   refreshTokens             RefreshTokens[]
+  passwordResetToken        PasswordResetTokens?
 
   @@map("users")
 }
@@ -40,6 +41,25 @@ model RefreshTokens {
   @@index([expiresAt])
   @@map("refresh_tokens")
 }
+
+
+model PasswordResetTokens {
+  id                  Int             @id @default(autoincrement())
+  userId              Int             @unique @map("user_id")
+  codeHash            VarChar(255)    @map("code_hash")
+  expiresAt           Timestamptz(6)  @map("expires_at")
+  attempts            Int             @default(0)
+  verifiedAt          Timestamptz(6)? @map("verified_at")
+  resetTokenHash      VarChar(255)?   @unique @map("reset_token_hash")
+  resetTokenExpiresAt Timestamptz(6)? @map("reset_token_expires_at")
+  createdAt           Timestamptz(6)  @default(now()) @map("created_at")
+
+  user Users @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
 
 model Crop {
   id          Int            @id @default(autoincrement())
@@ -116,7 +136,8 @@ model Devices {
   lastSeenAt Timestamptz(6)? @map("last_seen_at")
   createdAt  Timestamptz(6) @default(now()) @map("created_at")
   updatedAt  Timestamptz(6) @default(now()) @map("updated_at")
-
+  
+  sensors Sensors[]
   deviceFields      DeviceFields[]
   irrigationDevices IrrigationDevices[]
   alerts            Alerts[]
@@ -131,7 +152,6 @@ model DeviceFields {
 
   device  Devices  @relation(fields: [deviceId], references: [id], onDelete: Cascade)
   field   Field    @relation(fields: [fieldId], references: [id], onDelete: Cascade)
-  sensors Sensors[]
 
   @@id([deviceId, fieldId])
   @@index([fieldId])
@@ -149,7 +169,9 @@ model Sensors {
   status        VarChar(30)    @default("ACTIVE")
   createdAt     Timestamptz(6) @default(now()) @map("created_at")
 
-  deviceField DeviceFields    @relation(fields: [deviceId, fieldId], references: [deviceId, fieldId], onDelete: Cascade)
+  
+  device   Devices          @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  field    Field?           @relation(fields: [fieldId], references: [id], onDelete: SetNull)
   readings    SensorReadings[]
   alerts      Alerts[]
 

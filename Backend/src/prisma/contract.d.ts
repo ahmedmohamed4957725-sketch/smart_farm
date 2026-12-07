@@ -34,7 +34,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'fb1ae497ab8763c01371c772bcad3c33531051b923ddfbe2380935615aad2b18'>;
+  StorageHashBase<'850cf228582b6a420e131d002769646f09283d85f6f7723391eaf01bda8f66f3'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -368,6 +368,17 @@ export type FieldOutputTypes = {
       readonly title: Varchar<255>;
       readonly userId: CodecTypes['pg/int4@1']['output'];
     };
+    readonly PasswordResetTokens: {
+      readonly attempts: CodecTypes['pg/int4@1']['output'];
+      readonly codeHash: Varchar<255>;
+      readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly expiresAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly id: CodecTypes['pg/int4@1']['output'];
+      readonly resetTokenExpiresAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
+      readonly resetTokenHash: Varchar<255> | null;
+      readonly userId: CodecTypes['pg/int4@1']['output'];
+      readonly verifiedAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
+    };
     readonly RefreshTokens: {
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly deviceInfo: CodecTypes['pg/jsonb@1']['output'] | null;
@@ -388,7 +399,7 @@ export type FieldOutputTypes = {
       readonly channelKey: Varchar<100> | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly deviceId: CodecTypes['pg/int4@1']['output'];
-      readonly fieldId: CodecTypes['pg/int4@1']['output'];
+      readonly fieldId: CodecTypes['pg/int4@1']['output'] | null;
       readonly hardwareModel: Varchar<100> | null;
       readonly id: CodecTypes['pg/int4@1']['output'];
       readonly sensorType: Varchar<100>;
@@ -537,6 +548,17 @@ export type FieldInputTypes = {
       readonly title: CodecTypes['sql/varchar@1']['input'];
       readonly userId: CodecTypes['pg/int4@1']['input'];
     };
+    readonly PasswordResetTokens: {
+      readonly attempts: CodecTypes['pg/int4@1']['input'];
+      readonly codeHash: CodecTypes['sql/varchar@1']['input'];
+      readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly expiresAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly id: CodecTypes['pg/int4@1']['input'];
+      readonly resetTokenExpiresAt: CodecTypes['pg/timestamptz-temporal@1']['input'] | null;
+      readonly resetTokenHash: CodecTypes['sql/varchar@1']['input'] | null;
+      readonly userId: CodecTypes['pg/int4@1']['input'];
+      readonly verifiedAt: CodecTypes['pg/timestamptz-temporal@1']['input'] | null;
+    };
     readonly RefreshTokens: {
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly deviceInfo: CodecTypes['pg/jsonb@1']['input'] | null;
@@ -557,7 +579,7 @@ export type FieldInputTypes = {
       readonly channelKey: CodecTypes['sql/varchar@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly deviceId: CodecTypes['pg/int4@1']['input'];
-      readonly fieldId: CodecTypes['pg/int4@1']['input'];
+      readonly fieldId: CodecTypes['pg/int4@1']['input'] | null;
       readonly hardwareModel: CodecTypes['sql/varchar@1']['input'] | null;
       readonly id: CodecTypes['pg/int4@1']['input'];
       readonly sensorType: CodecTypes['sql/varchar@1']['input'];
@@ -706,6 +728,17 @@ export type StorageColumnTypes = {
       readonly title: Varchar<255>;
       readonly user_id: CodecTypes['pg/int4@1']['output'];
     };
+    readonly password_reset_tokens: {
+      readonly attempts: CodecTypes['pg/int4@1']['output'];
+      readonly code_hash: Varchar<255>;
+      readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly expires_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly id: CodecTypes['pg/int4@1']['output'];
+      readonly reset_token_expires_at: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
+      readonly reset_token_hash: Varchar<255> | null;
+      readonly user_id: CodecTypes['pg/int4@1']['output'];
+      readonly verified_at: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
+    };
     readonly refresh_tokens: {
       readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly device_info: CodecTypes['pg/jsonb@1']['output'] | null;
@@ -726,7 +759,7 @@ export type StorageColumnTypes = {
       readonly channel_key: Varchar<100> | null;
       readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly device_id: CodecTypes['pg/int4@1']['output'];
-      readonly field_id: CodecTypes['pg/int4@1']['output'];
+      readonly field_id: CodecTypes['pg/int4@1']['output'] | null;
       readonly hardware_model: Varchar<100> | null;
       readonly id: CodecTypes['pg/int4@1']['output'];
       readonly sensor_type: Varchar<100>;
@@ -875,6 +908,17 @@ export type StorageColumnInputTypes = {
       readonly title: CodecTypes['sql/varchar@1']['input'];
       readonly user_id: CodecTypes['pg/int4@1']['input'];
     };
+    readonly password_reset_tokens: {
+      readonly attempts: CodecTypes['pg/int4@1']['input'];
+      readonly code_hash: CodecTypes['sql/varchar@1']['input'];
+      readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly expires_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly id: CodecTypes['pg/int4@1']['input'];
+      readonly reset_token_expires_at: CodecTypes['pg/timestamptz-temporal@1']['input'] | null;
+      readonly reset_token_hash: CodecTypes['sql/varchar@1']['input'] | null;
+      readonly user_id: CodecTypes['pg/int4@1']['input'];
+      readonly verified_at: CodecTypes['pg/timestamptz-temporal@1']['input'] | null;
+    };
     readonly refresh_tokens: {
       readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly device_info: CodecTypes['pg/jsonb@1']['input'] | null;
@@ -895,7 +939,7 @@ export type StorageColumnInputTypes = {
       readonly channel_key: CodecTypes['sql/varchar@1']['input'] | null;
       readonly created_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly device_id: CodecTypes['pg/int4@1']['input'];
-      readonly field_id: CodecTypes['pg/int4@1']['input'];
+      readonly field_id: CodecTypes['pg/int4@1']['input'] | null;
       readonly hardware_model: CodecTypes['sql/varchar@1']['input'] | null;
       readonly id: CodecTypes['pg/int4@1']['input'];
       readonly sensor_type: CodecTypes['sql/varchar@1']['input'];
@@ -971,8 +1015,7 @@ export namespace Models {
     fieldId: CodecTypes['pg/int4@1']['output'];
     device: public_Devices;
     field: public_Field;
-    sensors: public_Sensors[];
-    readonly [RelationKeys]?: 'device' | 'field' | 'sensors';
+    readonly [RelationKeys]?: 'device' | 'field';
   };
   export type public_Devices = {
     createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -985,7 +1028,8 @@ export namespace Models {
     alerts: public_Alerts[];
     deviceFields: public_DeviceFields[];
     irrigationDevices: public_IrrigationDevices[];
-    readonly [RelationKeys]?: 'alerts' | 'deviceFields' | 'irrigationDevices';
+    sensors: public_Sensors[];
+    readonly [RelationKeys]?: 'alerts' | 'deviceFields' | 'irrigationDevices' | 'sensors';
   };
   export type public_DiseaseDetections = {
     aiResult: CodecTypes['pg/jsonb@1']['output'] | null;
@@ -1104,6 +1148,19 @@ export namespace Models {
     user: public_Users;
     readonly [RelationKeys]?: 'alert' | 'user';
   };
+  export type public_PasswordResetTokens = {
+    attempts: CodecTypes['pg/int4@1']['output'];
+    codeHash: Varchar<255>;
+    createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+    expiresAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+    id: CodecTypes['pg/int4@1']['output'];
+    resetTokenExpiresAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
+    resetTokenHash: Varchar<255> | null;
+    userId: CodecTypes['pg/int4@1']['output'];
+    verifiedAt: CodecTypes['pg/timestamptz-temporal@1']['output'] | null;
+    user: public_Users;
+    readonly [RelationKeys]?: 'user';
+  };
   export type public_RefreshTokens = {
     createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
     deviceInfo: CodecTypes['pg/jsonb@1']['output'] | null;
@@ -1128,16 +1185,17 @@ export namespace Models {
     channelKey: Varchar<100> | null;
     createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
     deviceId: CodecTypes['pg/int4@1']['output'];
-    fieldId: CodecTypes['pg/int4@1']['output'];
+    fieldId: CodecTypes['pg/int4@1']['output'] | null;
     hardwareModel: Varchar<100> | null;
     id: CodecTypes['pg/int4@1']['output'];
     sensorType: Varchar<100>;
     status: Varchar<30>;
     unit: Varchar<30> | null;
     alerts: public_Alerts[];
-    deviceField: public_DeviceFields;
+    device: public_Devices;
+    field: public_Field | null;
     readings: public_SensorReadings[];
-    readonly [RelationKeys]?: 'alerts' | 'deviceField' | 'readings';
+    readonly [RelationKeys]?: 'alerts' | 'device' | 'field' | 'readings';
   };
   export type public_Users = {
     createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
@@ -1153,9 +1211,15 @@ export namespace Models {
     diseaseDetections: public_DiseaseDetections[];
     farms: public_Farm[];
     notifications: public_Notifications[];
+    passwordResetToken: public_PasswordResetTokens | null;
     refreshTokens: public_RefreshTokens[];
     readonly [RelationKeys]?:
-      'approvedRecommendations' | 'diseaseDetections' | 'farms' | 'notifications' | 'refreshTokens';
+      | 'approvedRecommendations'
+      | 'diseaseDetections'
+      | 'farms'
+      | 'notifications'
+      | 'passwordResetToken'
+      | 'refreshTokens';
   };
   export type public_WaterTanks = {
     capacity: CodecTypes['pg/numeric@1']['output'];
@@ -1184,6 +1248,7 @@ export declare const models: {
     IrrigationEvents: Models.public_IrrigationEvents;
     IrrigationRecommendations: Models.public_IrrigationRecommendations;
     Notifications: Models.public_Notifications;
+    PasswordResetTokens: Models.public_PasswordResetTokens;
     RefreshTokens: Models.public_RefreshTokens;
     SensorReadings: Models.public_SensorReadings;
     Sensors: Models.public_Sensors;
@@ -2342,6 +2407,97 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly password_reset_tokens: {
+              columns: {
+                readonly attempts: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                  };
+                };
+                readonly code_hash: {
+                  readonly nativeType: 'character varying';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 255 };
+                };
+                readonly created_at: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 6 };
+                };
+                readonly expires_at: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 6 };
+                };
+                readonly id: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                };
+                readonly reset_token_expires_at: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 6 };
+                };
+                readonly reset_token_hash: {
+                  readonly nativeType: 'character varying';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly length: 255 };
+                };
+                readonly user_id: {
+                  readonly nativeType: 'int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                };
+                readonly verified_at: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 6 };
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['user_id'] },
+                { readonly columns: readonly ['reset_token_hash'] },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'password_reset_tokens_expires_at_idx_35365ada';
+                  readonly prefix: 'password_reset_tokens_expires_at_idx';
+                  readonly columns: readonly ['expires_at'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'password_reset_tokens';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly refresh_tokens: {
               columns: {
                 readonly created_at: {
@@ -2509,7 +2665,7 @@ type ContractBase = Omit<
                 readonly field_id: {
                   readonly nativeType: 'int4';
                   readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                 };
                 readonly hardware_model: {
                   readonly nativeType: 'character varying';
@@ -2553,12 +2709,6 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'sensors_device_id_field_id_idx_fae078a8';
-                  readonly prefix: 'sensors_device_id_field_id_idx';
-                  readonly columns: readonly ['device_id', 'field_id'];
-                  readonly unique: false;
-                },
-                {
                   readonly name: 'sensors_device_id_idx_8f329912';
                   readonly prefix: 'sensors_device_id_idx';
                   readonly columns: readonly ['device_id'];
@@ -2576,12 +2726,24 @@ type ContractBase = Omit<
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'sensors';
-                    readonly columns: readonly ['device_id', 'field_id'];
+                    readonly columns: readonly ['device_id'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'device_fields';
-                    readonly columns: readonly ['device_id', 'field_id'];
+                    readonly tableName: 'devices';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'sensors';
+                    readonly columns: readonly ['field_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'field';
+                    readonly columns: readonly ['id'];
                   };
                 },
               ];
@@ -2776,6 +2938,10 @@ type ContractBase = Omit<
     readonly notifications: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Notifications';
+    };
+    readonly password_reset_tokens: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'PasswordResetTokens';
     };
     readonly refresh_tokens: {
       readonly namespace: 'public' & NamespaceId;
@@ -3125,17 +3291,6 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
-              readonly sensors: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Sensors';
-                };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['deviceId', 'fieldId'];
-                  readonly targetFields: readonly ['deviceId', 'fieldId'];
-                };
-              };
             };
             readonly storage: {
               readonly table: 'device_fields';
@@ -3229,6 +3384,17 @@ type ContractBase = Omit<
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
                   readonly model: 'IrrigationDevices';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['deviceId'];
+                };
+              };
+              readonly sensors: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Sensors';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -4052,6 +4218,99 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly PasswordResetTokens: {
+            readonly fields: {
+              readonly attempts: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly codeHash: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 255 };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly typeParams: { readonly precision: 6 };
+                };
+              };
+              readonly expiresAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly typeParams: { readonly precision: 6 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly resetTokenExpiresAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly typeParams: { readonly precision: 6 };
+                };
+              };
+              readonly resetTokenHash: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 255 };
+                };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly verifiedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly typeParams: { readonly precision: 6 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'password_reset_tokens';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly attempts: { readonly column: 'attempts' };
+                readonly codeHash: { readonly column: 'code_hash' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly expiresAt: { readonly column: 'expires_at' };
+                readonly id: { readonly column: 'id' };
+                readonly resetTokenExpiresAt: { readonly column: 'reset_token_expires_at' };
+                readonly resetTokenHash: { readonly column: 'reset_token_hash' };
+                readonly userId: { readonly column: 'user_id' };
+                readonly verifiedAt: { readonly column: 'verified_at' };
+              };
+            };
+          };
           readonly RefreshTokens: {
             readonly fields: {
               readonly createdAt: {
@@ -4207,7 +4466,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly fieldId: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly hardwareModel: {
@@ -4259,16 +4518,28 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['sensorId'];
                 };
               };
-              readonly deviceField: {
+              readonly device: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'DeviceFields';
+                  readonly model: 'Devices';
                 };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['deviceId', 'fieldId'];
-                  readonly targetFields: readonly ['deviceId', 'fieldId'];
+                  readonly localFields: readonly ['deviceId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly field: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Field';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['fieldId'];
+                  readonly targetFields: readonly ['id'];
                 };
               };
               readonly readings: {
@@ -4403,6 +4674,18 @@ type ContractBase = Omit<
                   readonly model: 'Notifications';
                 };
                 readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly passwordResetToken: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PasswordResetTokens';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['userId'];

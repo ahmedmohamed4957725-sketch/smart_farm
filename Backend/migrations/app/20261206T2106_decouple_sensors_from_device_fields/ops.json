@@ -1,0 +1,167 @@
+[
+  {
+    "id": "dropConstraint.sensors.sensors_device_id_field_id_fkey",
+    "label": "Drop constraint \"sensors_device_id_field_id_fkey\" on \"sensors\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "sensors_device_id_field_id_fkey",
+        "table": "sensors"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"sensors_device_id_field_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sensors_device_id_field_id_fkey",
+          "public",
+          "\"public\".\"sensors\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"sensors_device_id_field_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"sensors\" DROP CONSTRAINT \"sensors_device_id_field_id_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"sensors_device_id_field_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sensors_device_id_field_id_fkey",
+          "public",
+          "\"public\".\"sensors\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dropIndex.sensors.sensors_device_id_field_id_idx_fae078a8",
+    "label": "Drop index \"sensors_device_id_field_id_idx_fae078a8\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "sensors_device_id_field_id_idx_fae078a8",
+        "table": "sensors"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"sensors_device_id_field_id_idx_fae078a8\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"sensors_device_id_field_id_idx_fae078a8\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"sensors_device_id_field_id_idx_fae078a8\"",
+        "sql": "DROP INDEX \"public\".\"sensors_device_id_field_id_idx_fae078a8\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"sensors_device_id_field_id_idx_fae078a8\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"sensors_device_id_field_id_idx_fae078a8\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.sensors.sensors_device_id_fkey",
+    "label": "Add foreign key \"sensors_device_id_fkey\" on \"sensors\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "sensors_device_id_fkey",
+        "table": "sensors"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"sensors_device_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sensors_device_id_fkey",
+          "public",
+          "\"public\".\"sensors\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"sensors_device_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"sensors\"\nADD CONSTRAINT \"sensors_device_id_fkey\"\nFOREIGN KEY (\"device_id\")\nREFERENCES \"public\".\"devices\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"sensors_device_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sensors_device_id_fkey",
+          "public",
+          "\"public\".\"sensors\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.sensors.sensors_field_id_fkey",
+    "label": "Add foreign key \"sensors_field_id_fkey\" on \"sensors\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "sensors_field_id_fkey",
+        "table": "sensors"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"sensors_field_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sensors_field_id_fkey",
+          "public",
+          "\"public\".\"sensors\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"sensors_field_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"sensors\"\nADD CONSTRAINT \"sensors_field_id_fkey\"\nFOREIGN KEY (\"field_id\")\nREFERENCES \"public\".\"field\" (\"id\")\nON DELETE SET NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"sensors_field_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "sensors_field_id_fkey",
+          "public",
+          "\"public\".\"sensors\""
+        ]
+      }
+    ]
+  }
+]
