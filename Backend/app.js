@@ -3,21 +3,21 @@ dotenv.config();
 import express from "express";
 import bodyParser from "body-parser";
 import swaggerUi from "swagger-ui-express";
-import swaggerSpec from "./config/swagger.js";
+import swaggerSpec from "./Config/swagger.js";
 
+import { globalErrorHandler } from "./Utils/globalErrorHandler.js";
 
-import authRouter from "./Routes/auth.js";
-import farmRouter from "./Routes/farm.js";
-import fieldRouter from "./Routes/field.js";
-import cropRouter from "./Routes/crop.js";
-import deviceRouter from "./Routes/device.js";
-import adminRouter from "./Routes/admin.js";
+import authRouter from "./Modules/Authentication/auth.route.js";
+import farmRouter from "./Modules/Farm/farm.route.js";
+import fieldRouter from "./Modules/Field/field.route.js";
+import cropRouter from "./Modules/Crop/crop.route.js";
+import deviceRouter from "./Modules/Device/device.route.js";
+import adminRouter from "./Modules/Admin/admin.route.js";
+import sensorReadingRouter from "./Modules/Sensor_Reading/SensorReading.route.js";
 
 
 
 const app = express();
-//const port =  3000;
-const port = process.env.PORT || 3000;
 
 
 app.use(express.json());
@@ -32,11 +32,12 @@ app.use("/",
     fieldRouter,
     cropRouter,
     deviceRouter,
-    adminRouter
+    adminRouter,
+    sensorReadingRouter
    );
 
+// Centralized error handler — MUST be registered after all routes.
+app.use(globalErrorHandler);
 
- console.log("Starting server on port:", port);
-app.listen(port, "0.0.0.0", () => {
-    console.log(`app listening on port ${port}`)
-})
+
+export default app;

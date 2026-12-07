@@ -2,10 +2,12 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "app.js",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node app.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "start": "node server.js",
     "migrate": "node-pg-migrate",
     "migrate:create": "node-pg-migrate create",
     "migrate:up": "node-pg-migrate up",
@@ -26,10 +28,13 @@
     "body-parser": "^2.3.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.5",
     "google-auth-library": "^11.0.2",
     "jsonwebtoken": "^9.0.3",
     "node-pg-migrate": "^9.0.0",
+    "nodemailer": "^10.6.2",
     "pg": "^8.23.0",
+    "rate-limiter-flexible": "^11.6.2",
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^5.0.1",
     "temporal-polyfill": "^1.0.8"
@@ -37,6 +42,9 @@
   "devDependencies": {
     "@prisma/cli-engine": "^0.6.1",
     "@types/node": "^26.6.2",
-    "prisma": "^8.0.0-rc.17"
+    "@vitest/coverage-v8": "^5.1.2",
+    "prisma": "^8.0.0-rc.17",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
   }
 }
