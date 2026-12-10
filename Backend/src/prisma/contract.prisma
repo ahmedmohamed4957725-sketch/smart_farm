@@ -212,25 +212,30 @@ model AiAnalyses {
   @@map("ai_analyses")
 }
 
+
 model DiseaseDetections {
   id           Int            @id @default(autoincrement())
   userId       Int            @map("user_id")
   fieldId      Int?           @map("field_id")
   imagePath    String         @map("image_path")
+  imagePublicId  VarChar(255)?  @map("image_public_id")
   diseaseName  VarChar(255)?  @map("disease_name")
   confidence   Decimal?
   status       VarChar(30)    @default("PENDING")
   aiResult     Jsonb?         @map("ai_result")
   modelVersion VarChar(100)?  @map("model_version")
   createdAt    Timestamptz(6) @default(now()) @map("created_at")
+  updatedAt  Timestamptz(6) @default(now()) @map("updated_at")
 
   user  Users  @relation(fields: [userId], references: [id], onDelete: Cascade)
   field Field? @relation(fields: [fieldId], references: [id], onDelete: SetNull)
 
-  @@index([userId])
+  @@index([userId, createdAt])
   @@index([fieldId])
+  @@index([status])
   @@map("disease_detections")
 }
+
 
 model IrrigationDevices {
   id           Int            @id @default(autoincrement())

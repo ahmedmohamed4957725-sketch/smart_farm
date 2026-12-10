@@ -15,6 +15,7 @@ import cropRouter from "./Modules/Crop/crop.route.js";
 import deviceRouter from "./Modules/Device/device.route.js";
 import adminRouter from "./Modules/Admin/admin.route.js";
 import sensorReadingRouter from "./Modules/Sensor_Reading/SensorReading.route.js";
+import diseaseDetectionRouter from "./Modules/DiseaseDetection/disease.route.js";
 
 
 
@@ -26,15 +27,20 @@ app.use(express.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "http://localhost:5000",
-        "http://localhost:8080",
-        "http://localhost:59208"
-    ],
+    origin: (origin, callback) => {
+        if (
+            !origin ||
+            /^http:\/\/localhost:\d+$/.test(origin) ||
+            /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)
+        ) {
+            return callback(null, true);
+        }
+
+        return callback(new Error(`CORS blocked: ${origin}`));
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+    allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
@@ -46,7 +52,8 @@ app.use("/",
     cropRouter,
     deviceRouter,
     adminRouter,
-    sensorReadingRouter
+    sensorReadingRouter,
+    diseaseDetectionRouter
    );
 
 // Centralized error handler — MUST be registered after all routes.
