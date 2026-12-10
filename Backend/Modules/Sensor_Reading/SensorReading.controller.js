@@ -5,6 +5,8 @@ import { sendResponse } from "../../Utils/responseHandler.js";
 import asyncHandler from "../../Utils/asyncHandler.js";
 import { getPagination } from "../../Utils/Pagination.js";
 
+
+//get sensor reading of device
 export const readSensor = asyncHandler(async (req, res) => {
     const { deviceId } = req.params;
     const { readings } = req.body;
@@ -95,7 +97,7 @@ export const readSensor = asyncHandler(async (req, res) => {
 
 
 
-
+//get sensor reading of field
 export const getFieldReadings = asyncHandler(async (req, res) => {
     const fieldId = Number(req.params.fieldId);
     const { page, limit, offset } = getPagination(req.query);

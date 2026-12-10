@@ -34,7 +34,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'850cf228582b6a420e131d002769646f09283d85f6f7723391eaf01bda8f66f3'>;
+  StorageHashBase<'b5834127d70ea39e20b2c75e722371f69b7aa22925ccfcc101d76ac49bbf34e0'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -300,8 +300,10 @@ export type FieldOutputTypes = {
       readonly fieldId: CodecTypes['pg/int4@1']['output'] | null;
       readonly id: CodecTypes['pg/int4@1']['output'];
       readonly imagePath: CodecTypes['pg/text@1']['output'];
+      readonly imagePublicId: Varchar<255> | null;
       readonly modelVersion: Varchar<100> | null;
       readonly status: Varchar<30>;
+      readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly userId: CodecTypes['pg/int4@1']['output'];
     };
     readonly Farm: {
@@ -480,8 +482,10 @@ export type FieldInputTypes = {
       readonly fieldId: CodecTypes['pg/int4@1']['input'] | null;
       readonly id: CodecTypes['pg/int4@1']['input'];
       readonly imagePath: CodecTypes['pg/text@1']['input'];
+      readonly imagePublicId: CodecTypes['sql/varchar@1']['input'] | null;
       readonly modelVersion: CodecTypes['sql/varchar@1']['input'] | null;
       readonly status: CodecTypes['sql/varchar@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly userId: CodecTypes['pg/int4@1']['input'];
     };
     readonly Farm: {
@@ -660,8 +664,10 @@ export type StorageColumnTypes = {
       readonly field_id: CodecTypes['pg/int4@1']['output'] | null;
       readonly id: CodecTypes['pg/int4@1']['output'];
       readonly image_path: CodecTypes['pg/text@1']['output'];
+      readonly image_public_id: Varchar<255> | null;
       readonly model_version: Varchar<100> | null;
       readonly status: Varchar<30>;
+      readonly updated_at: CodecTypes['pg/timestamptz-temporal@1']['output'];
       readonly user_id: CodecTypes['pg/int4@1']['output'];
     };
     readonly farm: {
@@ -840,8 +846,10 @@ export type StorageColumnInputTypes = {
       readonly field_id: CodecTypes['pg/int4@1']['input'] | null;
       readonly id: CodecTypes['pg/int4@1']['input'];
       readonly image_path: CodecTypes['pg/text@1']['input'];
+      readonly image_public_id: CodecTypes['sql/varchar@1']['input'] | null;
       readonly model_version: CodecTypes['sql/varchar@1']['input'] | null;
       readonly status: CodecTypes['sql/varchar@1']['input'];
+      readonly updated_at: CodecTypes['pg/timestamptz-temporal@1']['input'];
       readonly user_id: CodecTypes['pg/int4@1']['input'];
     };
     readonly farm: {
@@ -1039,8 +1047,10 @@ export namespace Models {
     fieldId: CodecTypes['pg/int4@1']['output'] | null;
     id: CodecTypes['pg/int4@1']['output'];
     imagePath: CodecTypes['pg/text@1']['output'];
+    imagePublicId: Varchar<255> | null;
     modelVersion: Varchar<100> | null;
     status: Varchar<30>;
+    updatedAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
     userId: CodecTypes['pg/int4@1']['output'];
     field: public_Field | null;
     user: public_Users;
@@ -1708,6 +1718,12 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                 };
+                readonly image_public_id: {
+                  readonly nativeType: 'character varying';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly length: 255 };
+                };
                 readonly model_version: {
                   readonly nativeType: 'character varying';
                   readonly codecId: 'sql/varchar@1';
@@ -1724,6 +1740,13 @@ type ContractBase = Omit<
                   };
                   readonly typeParams: { readonly length: 30 };
                 };
+                readonly updated_at: {
+                  readonly nativeType: 'timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 6 };
+                };
                 readonly user_id: {
                   readonly nativeType: 'int4';
                   readonly codecId: 'pg/int4@1';
@@ -1737,6 +1760,18 @@ type ContractBase = Omit<
                   readonly name: 'disease_detections_field_id_idx_a58bbd5b';
                   readonly prefix: 'disease_detections_field_id_idx';
                   readonly columns: readonly ['field_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'disease_detections_status_idx_e98638ab';
+                  readonly prefix: 'disease_detections_status_idx';
+                  readonly columns: readonly ['status'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'disease_detections_user_id_created_at_idx_b562028f';
+                  readonly prefix: 'disease_detections_user_id_created_at_idx';
+                  readonly columns: readonly ['user_id', 'created_at'];
                   readonly unique: false;
                 },
                 {
@@ -3455,6 +3490,14 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly imagePublicId: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 255 };
+                };
+              };
               readonly modelVersion: {
                 readonly nullable: true;
                 readonly type: {
@@ -3469,6 +3512,14 @@ type ContractBase = Omit<
                   readonly kind: 'scalar';
                   readonly codecId: 'sql/varchar@1';
                   readonly typeParams: { readonly length: 30 };
+                };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly typeParams: { readonly precision: 6 };
                 };
               };
               readonly userId: {
@@ -3513,8 +3564,10 @@ type ContractBase = Omit<
                 readonly fieldId: { readonly column: 'field_id' };
                 readonly id: { readonly column: 'id' };
                 readonly imagePath: { readonly column: 'image_path' };
+                readonly imagePublicId: { readonly column: 'image_public_id' };
                 readonly modelVersion: { readonly column: 'model_version' };
                 readonly status: { readonly column: 'status' };
+                readonly updatedAt: { readonly column: 'updated_at' };
                 readonly userId: { readonly column: 'user_id' };
               };
             };
