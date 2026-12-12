@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:smart_farm_app/services/auth_service.dart';
+import 'package:smart_farm/services/auth_service.dart';
 
 import 'create_farm_screen.dart';
 import 'institution_dashboard_screen.dart';

@@ -1,5 +1,5 @@
-import 'package:smart_farm_app/services/api_services.dart';
-import 'package:smart_farm_app/services/token_storage.dart';
+import 'package:smart_farm/services/api_services.dart';
+import 'package:smart_farm/services/token_storage.dart';
 
 class FarmService {
   static Future<int> createFarm({

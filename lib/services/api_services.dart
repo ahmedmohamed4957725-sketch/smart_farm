@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:smart_farm_app/services/token_storage.dart';
+import 'package:smart_farm/services/token_storage.dart';
 
 class ApiService {
-  static const String baseUrl =
-      'https://smartfarm-production-a73a6a81.up.railway.app';
+  static String get baseUrl =>
+      'https://smartfarm-production-4ca6cfcd.up.railway.app';
 
   static const Duration timeoutDuration = Duration(seconds: 30);
 

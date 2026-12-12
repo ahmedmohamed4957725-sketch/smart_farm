@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smart_farm_app/main.dart';
+import 'package:smart_farm/main.dart';
 
 void main() {
   testWidgets('Smart Farm login screen test', (WidgetTester tester) async {
