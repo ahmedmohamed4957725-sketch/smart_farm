@@ -185,6 +185,7 @@ class _AddFieldScreenState extends State<AddFieldScreen> {
         context,
         MaterialPageRoute(
           builder: (context) => ConnectDeviceScreen(
+            fieldId: _createdFieldId!,
             farmName: widget.farmName,
             fieldName: fieldName,
             farmerName: widget.farmerName,

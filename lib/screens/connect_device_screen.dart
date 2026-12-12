@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../services/device_services.dart';
 import 'home_dashboard_screen.dart';
 
 class ConnectDeviceScreen extends StatefulWidget {
+  final int fieldId;
   final String farmName;
   final String fieldName;
   final String farmerName;
 
   const ConnectDeviceScreen({
     super.key,
+    required this.fieldId,
     required this.farmName,
     required this.fieldName,
     required this.farmerName,
@@ -24,6 +27,7 @@ class _ConnectDeviceScreenState extends State<ConnectDeviceScreen> {
 
   String? _selectedNetwork;
   bool _isPaired = false;
+  bool _isLoading = false;
 
   static const Color primary = Color(0xFF3F7D4C);
   static const Color background = Color(0xFFF8F8F2);
@@ -66,7 +70,8 @@ class _ConnectDeviceScreenState extends State<ConnectDeviceScreen> {
     );
   }
 
-  void _pairDevice() {
+  Future<void> _pairDevice() async {
+    if (_isLoading) return;
     if (!_formKey.currentState!.validate()) return;
 
     if (_selectedNetwork == null) {
@@ -77,15 +82,48 @@ class _ConnectDeviceScreenState extends State<ConnectDeviceScreen> {
     }
 
     setState(() {
-      _isPaired = true;
+      _isLoading = true;
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('تم إدخال بيانات الجهاز بنجاح - الإقران تجريبي'),
-        backgroundColor: primary,
-      ),
-    );
+    try {
+      await DeviceServices.registerAndConnect(
+        fieldId: widget.fieldId,
+        deviceUid: _deviceIdController.text.trim(),
+        name: 'جهاز ${widget.fieldName}',
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _isPaired = true;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('تم تسجيل الجهاز وربطه بالحقل'),
+          backgroundColor: primary,
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e.toString().replaceFirst('Exception: ', ''),
+            textDirection: TextDirection.rtl,
+          ),
+          backgroundColor: Colors.red.shade700,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   void _finishSetup() {
@@ -245,9 +283,9 @@ class _ConnectDeviceScreenState extends State<ConnectDeviceScreen> {
 
                   TextFormField(
                     controller: _deviceIdController,
-                    textCapitalization: TextCapitalization.characters,
+                    textCapitalization: TextCapitalization.none,
                     decoration: _inputDecoration(
-                      hint: 'مثال: FRM-TM-004',
+                      hint: 'مثال: ESP32-001',
                       icon: Icons.developer_board_outlined,
                     ),
                     validator: (value) {
@@ -315,8 +353,8 @@ class _ConnectDeviceScreenState extends State<ConnectDeviceScreen> {
                           SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              'تم إدخال بيانات الجهاز بنجاح. '
-                              'الاتصال الفعلي لم يتم بعد.',
+                              'تم ربط الجهاز بالحقل. ستظهر القراءات '
+                              'عندما يبدأ الجهاز بإرسال بياناته.',
                               style: TextStyle(color: primary, fontSize: 13),
                             ),
                           ),
@@ -330,7 +368,9 @@ class _ConnectDeviceScreenState extends State<ConnectDeviceScreen> {
                     width: double.infinity,
                     height: 55,
                     child: ElevatedButton(
-                      onPressed: _isPaired ? _finishSetup : _pairDevice,
+                      onPressed: _isLoading
+                          ? null
+                          : (_isPaired ? _finishSetup : _pairDevice),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: primary,
                         foregroundColor: Colors.white,
@@ -339,28 +379,45 @@ class _ConnectDeviceScreenState extends State<ConnectDeviceScreen> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            _isPaired
-                                ? Icons.arrow_back_rounded
-                                : Icons.link_rounded,
-                          ),
-                          const SizedBox(width: 10),
-                          Text(
-                            _isPaired
-                                ? 'الانتقال إلى لوحة التحكم'
-                                : 'إقران الجهاز',
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2.5,
+                              ),
+                            )
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  _isPaired
+                                      ? Icons.arrow_back_rounded
+                                      : Icons.link_rounded,
+                                ),
+                                const SizedBox(width: 10),
+                                Text(
+                                  _isPaired
+                                      ? 'الانتقال إلى لوحة التحكم'
+                                      : 'إقران الجهاز',
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      ),
                     ),
                   ),
+
+                  if (!_isPaired)
+                    Center(
+                      child: TextButton(
+                        onPressed: _isLoading ? null : _finishSetup,
+                        child: const Text('تخطي الآن'),
+                      ),
+                    ),
 
                   const SizedBox(height: 22),
 

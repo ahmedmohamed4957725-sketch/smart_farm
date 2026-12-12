@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_styles.dart';
 import '../services/auth_service.dart';
+import '../services/farm_services.dart';
 import 'create_farm_screen.dart';
+import 'home_dashboard_screen.dart';
 import 'create_account_screen.dart';
 import 'forgot_password_screen.dart';
 import 'institution_dashboard_screen.dart';
@@ -70,10 +72,23 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         );
       } else {
+        // لو عنده مزارع قبل كده يروح للرئيسية، غير كده يبدأ إعداد المزرعة
+        var hasFarms = false;
+
+        try {
+          hasFarms = (await FarmService.getFarms()).isNotEmpty;
+        } catch (_) {
+          // لو فشل الجلب نكمل على إعداد المزرعة بدل ما نوقف الدخول
+        }
+
+        if (!mounted) return;
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => CreateFarmScreen(farmerName: accountName),
+            builder: (context) => hasFarms
+                ? HomeDashboardScreen(farmerName: accountName)
+                : CreateFarmScreen(farmerName: accountName),
           ),
         );
       }

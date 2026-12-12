@@ -6,8 +6,12 @@ import 'sensor_history_screen.dart';
 import 'alerts_screen.dart';
 import 'profile_screen.dart';
 import 'device_management_screen.dart';
+import 'add_field_screen.dart';
+import '../services/farm_services.dart';
 
 class FarmField {
+  final int id;
+  final int farmId;
   final String name;
   final String status;
   final IconData icon;
@@ -15,50 +19,247 @@ class FarmField {
   final Color iconBgColor;
 
   FarmField({
+    required this.id,
+    required this.farmId,
     required this.name,
     required this.status,
-    required this.icon,
-    required this.iconColor,
-    required this.iconBgColor,
+    this.icon = Icons.eco,
+    this.iconColor = const Color(0xFF3F7D4C),
+    this.iconBgColor = const Color(0xFFE3F0E5),
   });
 }
 
-class HomeDashboardScreen extends StatelessWidget {
+class HomeDashboardScreen extends StatefulWidget {
   final String farmerName;
 
   const HomeDashboardScreen({super.key, required this.farmerName});
 
+  @override
+  State<HomeDashboardScreen> createState() => _HomeDashboardScreenState();
+}
+
+class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
   static const Color primaryColor = Color(0xFF3F7D4C);
   static const Color backgroundColor = Color(0xFFF8F8F2);
-  static const Color cardColor = Color(0xFFF1F3ED);
   static const Color textColor = Color(0xFF263528);
+
+  bool _loading = true;
+  String? _error;
+  List<Map<String, dynamic>> _farms = [];
+  List<FarmField> _fields = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+
+    try {
+      final overview = await FarmService.getOverview();
+
+      final fields = <FarmField>[];
+      for (final f in overview.fields) {
+        final id = int.tryParse('${f['id']}');
+        final farmId = int.tryParse('${f['farmId']}');
+        if (id == null || farmId == null) continue;
+
+        final farmName = f['farmName']?.toString() ?? '';
+        final area = f['area'];
+
+        fields.add(
+          FarmField(
+            id: id,
+            farmId: farmId,
+            name: (f['name'] ?? 'حقل').toString(),
+            status: [
+              if (farmName.isNotEmpty) farmName,
+              if (area != null) 'المساحة $area',
+            ].join(' • '),
+          ),
+        );
+      }
+
+      if (!mounted) return;
+      setState(() {
+        _farms = overview.farms;
+        _fields = fields;
+        _loading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.toString().replaceFirst('Exception: ', '');
+        _loading = false;
+      });
+    }
+  }
+
+  void _openFieldDetail(FarmField field) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            FieldDetailScreen(fieldId: field.id, fieldName: field.name),
+      ),
+    ).then((_) => _load());
+  }
+
+  void _openDeviceManagement(FarmField field) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            DeviceManagementScreen(fieldId: field.id, fieldName: field.name),
+      ),
+    );
+  }
+
+  void _openDevices() {
+    if (_fields.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('أضف حقلاً أولاً لإدارة أجهزته')),
+      );
+      return;
+    }
+
+    if (_fields.length == 1) {
+      _openDeviceManagement(_fields.first);
+      return;
+    }
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      builder: (sheetContext) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'اختر الحقل',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+              ),
+              ..._fields.map(
+                (field) => ListTile(
+                  leading: const Icon(Icons.grass, color: primaryColor),
+                  title: Text(field.name),
+                  subtitle: field.status.isEmpty ? null : Text(field.status),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    _openDeviceManagement(field);
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openAddField() {
+    if (_farms.isEmpty) return;
+
+    final farm = _farms.first;
+    final farmId = int.tryParse('${farm['id']}');
+    if (farmId == null) return;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AddFieldScreen(
+          farmId: farmId,
+          farmName: (farm['name'] ?? '').toString(),
+          farmerName: widget.farmerName,
+        ),
+      ),
+    ).then((_) => _load());
+  }
+
+  Widget _buildFieldsSection() {
+    if (_loading) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 30),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_error != null) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          children: [
+            Text(
+              _error!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: textColor),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: _load,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: primaryColor,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('إعادة المحاولة'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (_fields.isEmpty) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          children: [
+            Text('لا توجد حقول بعد', style: TextStyle(color: Colors.grey[600])),
+            if (_farms.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              ElevatedButton.icon(
+                onPressed: _openAddField,
+                icon: const Icon(Icons.add),
+                label: const Text('إضافة حقل'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: primaryColor,
+                  foregroundColor: Colors.white,
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      children: _fields
+          .map((field) => _buildFieldCard(context, field))
+          .toList(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final List<FarmField> fields = [
-      FarmField(
-        name: 'حقل الطماطم',
-        status: 'رطوبة التربة 42%',
-        icon: Icons.eco,
-        iconColor: primaryColor,
-        iconBgColor: const Color(0xFFE3F0E5),
-      ),
-      FarmField(
-        name: 'حقل الخيار',
-        status: 'جاهز للري الآن',
-        icon: Icons.water_drop,
-        iconColor: const Color(0xFF2E7BC4),
-        iconBgColor: const Color(0xFFE3EEF8),
-      ),
-      FarmField(
-        name: 'حقل الفلفل',
-        status: 'جهاز غير متصل',
-        icon: Icons.sensors_off,
-        iconColor: const Color(0xFFD98C2B),
-        iconBgColor: const Color(0xFFFBEBD5),
-      ),
-    ];
-
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -112,7 +313,7 @@ class HomeDashboardScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          farmerName,
+                          widget.farmerName,
                           style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -204,9 +405,9 @@ class HomeDashboardScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _buildStatCard(
-                        icon: Icons.water_drop_rounded,
-                        label: 'وفورات المياه',
-                        value: '34%',
+                        icon: Icons.agriculture_rounded,
+                        label: 'مزارعي',
+                        value: _loading ? '-' : '${_farms.length}',
                         color: primaryColor,
                       ),
                     ),
@@ -214,8 +415,8 @@ class HomeDashboardScreen extends StatelessWidget {
                     Expanded(
                       child: _buildStatCard(
                         icon: Icons.grass_rounded,
-                        label: 'حقول نشطة',
-                        value: '4 / 5',
+                        label: 'حقولي',
+                        value: _loading ? '-' : '${_fields.length}',
                         color: const Color(0xFF2E7BC4),
                       ),
                     ),
@@ -254,7 +455,7 @@ class HomeDashboardScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 5),
                             Text(
-                              'حقل الطماطم — ثقة 82%',
+                              'مثال توضيحي (تجريبي) — ثقة 82%',
                               style: TextStyle(
                                 color: Color(0xFF8F4141),
                                 fontSize: 12,
@@ -283,7 +484,7 @@ class HomeDashboardScreen extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '${fields.length} حقول',
+                      _loading ? '' : '${_fields.length} حقول',
                       style: const TextStyle(
                         color: primaryColor,
                         fontSize: 13,
@@ -295,22 +496,15 @@ class HomeDashboardScreen extends StatelessWidget {
 
                 const SizedBox(height: 13),
 
-                // Clickable Fields List
-                ...fields.map((field) => _buildFieldCard(context, field)),
+                // Fields from the backend
+                _buildFieldsSection(),
 
                 const SizedBox(height: 15),
 
                 // Clickable Device Status
                 InkWell(
                   borderRadius: BorderRadius.circular(16),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const DeviceManagementScreen(),
-                      ),
-                    );
-                  },
+                  onTap: _openDevices,
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -338,31 +532,13 @@ class HomeDashboardScreen extends StatelessWidget {
                               ),
                               SizedBox(height: 4),
                               Text(
-                                'تابع اتصال أجهزة المزرعة',
+                                'أضف أجهزتك وتابع ربطها بالحقول',
                                 style: TextStyle(
                                   color: Colors.grey,
                                   fontSize: 12,
                                 ),
                               ),
                             ],
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFE3F0E5),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: const Text(
-                            'تجريبي',
-                            style: TextStyle(
-                              color: primaryColor,
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                            ),
                           ),
                         ),
                         const SizedBox(width: 5),
@@ -499,14 +675,7 @@ class HomeDashboardScreen extends StatelessWidget {
   Widget _buildFieldCard(BuildContext context, FarmField field) {
     return InkWell(
       borderRadius: BorderRadius.circular(17),
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => FieldDetailScreen(fieldName: field.name),
-          ),
-        );
-      },
+      onTap: () => _openFieldDetail(field),
       child: Container(
         margin: const EdgeInsets.only(bottom: 11),
         padding: const EdgeInsets.all(15),
