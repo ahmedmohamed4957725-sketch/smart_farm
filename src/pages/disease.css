@@ -1,0 +1,4 @@
+.leaf-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; display: block; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.toolbar.end { justify-content: flex-end; margin-bottom: 0; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }

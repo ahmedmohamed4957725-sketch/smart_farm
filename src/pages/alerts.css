@@ -1,0 +1,7 @@
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: #fff; }
+.chip i { width: 9px; height: 9px; border-radius: 50%; }
+.chip b { font-weight: 700; }
+.btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); border-radius: 8px; padding: 5px 12px; font-weight: 600; }
+.btn-outline:hover:not(:disabled) { background: var(--primary-soft); }
+.btn-outline:disabled { opacity: .6; cursor: wait; }

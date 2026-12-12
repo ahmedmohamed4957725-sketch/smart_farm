@@ -1,0 +1,26 @@
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 500; }
+.back:hover { color: var(--text); }
+.farm-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.farm-logo { width: 56px; height: 56px; border-radius: 14px; background: var(--sidebar); color: #5ee09a; display: grid; place-items: center; }
+.farm-title h2 { font-size: 20px; }
+.farm-title p { color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.farm-stats { display: flex; gap: 28px; margin-left: auto; flex-wrap: wrap; }
+.farm-stats b { display: block; font-size: 20px; }
+.farm-stats span { color: var(--muted); font-size: 12px; }
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-top: 20px; overflow-x: auto; }
+.tabs button { background: none; border: 0; padding: 10px 14px; color: var(--muted); font-weight: 500; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs button.on { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.tab-body { margin-top: 20px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 20px; }
+.health { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.activity { list-style: none; padding: 0; display: grid; gap: 14px; }
+.activity li { display: flex; gap: 10px; align-items: flex-start; }
+.activity i { width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.activity small { display: block; color: var(--muted); }
+.tone-dot-green { background: var(--primary); } .tone-dot-blue { background: var(--blue); }
+.tone-dot-yellow { background: var(--yellow); } .tone-dot-red { background: var(--red); }
+.farm-map { height: 260px; border-radius: 10px; z-index: 0; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.kv span { color: var(--muted); display: block; margin-bottom: 4px; }
+.kv b { font-size: 16px; }
+@media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } .farm-stats { margin-left: 0; } }
